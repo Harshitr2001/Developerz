@@ -1,148 +1,55 @@
 class Developer {
-  List<Data>? data;
+  final String id;
+  final String name;
+  final String bio;
+  final List<String> skills;
+  final String github;
+  final String linkedin;
+  final String twitter;
+  final String website;
 
-  Developer({this.data});
+  /// Address of the picture, or empty. See [ApiClient.fileUrl].
+  final String image;
 
-  Developer.fromJson(Map<String, dynamic> json) {
-    if (json['data'] != null) {
-      data = <Data>[];
-      json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
-      });
-    }
-  }
+  /// Whether the person using the app follows this developer.
+  final bool isFollowing;
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
+  /// Only sent with a single profile, not in lists.
+  final int followers;
+  final int following;
 
-class Data {
-  String? sId;
-  String? name;
-  String? email;
-  String? password;
-  String? image;
-  List<String>? skills;
-  List<User>? followers;
-  List<User>? followings;
-  String? github;
-  String? linkedin;
-  String? website;
-  String? twitter;
-  String? createdAt;
-  String? updatedAt;
-  int? iV;
-  String? bio;
-  String? pic;
+  /// Only sent for the logged-in developer.
+  final String email;
 
-  Data(
-      {this.sId,
-      this.name,
-      this.email,
-      this.password,
-      this.skills,
-      this.image,
-      this.github,
-      this.linkedin,
-      this.twitter,
-      this.website,
-      this.createdAt,
-      this.updatedAt,
-      this.iV,
-      this.followers,
-      this.followings,
-      this.bio,
-      this.pic});
+  const Developer({
+    required this.id,
+    required this.name,
+    this.bio = '',
+    this.skills = const [],
+    this.github = '',
+    this.linkedin = '',
+    this.twitter = '',
+    this.website = '',
+    this.image = '',
+    this.isFollowing = false,
+    this.followers = 0,
+    this.following = 0,
+    this.email = '',
+  });
 
-  Data.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    name = json['name'];
-    email = json['email'];
-    password = json['password'];
-    image = json['image'];
-    github = json['github'];
-    if (json['followers'] != null) {
-      followers = <User>[];
-      json['followers'].forEach((v) {
-        followers!.add(User.fromJson(v));
-      });
-    }
-    if (json['followings'] != null) {
-      followings = <User>[];
-      json['followings'].forEach((v) {
-        followings!.add(User.fromJson(v));
-      });
-    }
-
-    linkedin = json['linkedin'];
-    twitter = json['twitter'];
-    website = json['website'];
-    skills = json['skills'].cast<String>();
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-    iV = json['__v'];
-    bio = json['bio'];
-    pic = json['pic'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = sId;
-    data['name'] = name;
-    data['email'] = email;
-    data['password'] = password;
-    data['skills'] = skills;
-    data['image'] = image;
-    data['github'] = github;
-    data['linkedin'] = linkedin;
-    data['twitter'] = twitter;
-    data['followers'] = followers;
-    data['followings'] = followings;
-    data['website'] = website;
-    data['createdAt'] = createdAt;
-    data['updatedAt'] = updatedAt;
-    data['__v'] = iV;
-    data['bio'] = bio;
-    data['pic'] = pic;
-    return data;
-  }
-}
-
-class User {
-  String? sId;
-  String? name;
-  String? email;
-  String? image;
-  String? bio;
-  List<String>? followers;
-  List<String>? followings;
-
-  User({this.sId, this.name, this.bio, this.email, this.image});
-
-  User.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    name = json['name'];
-    email = json['email'];
-    followers = json['followers'].cast<String>();
-    followings = json['followings'].cast<String>();
-    image = json['image'];
-    bio = json['bio'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
-    data['_id'] = sId;
-    data['name'] = name;
-    data['email'] = email;
-    data['image'] = image;
-    data['bio'] = bio;
-    data['followers'] = followers;
-    data['followings'] = followings;
-    return data;
-  }
+  factory Developer.fromJson(Map<String, dynamic> json) => Developer(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    bio: json['bio'] as String? ?? '',
+    skills: List<String>.from(json['skills'] as List? ?? const []),
+    github: json['github'] as String? ?? '',
+    linkedin: json['linkedin'] as String? ?? '',
+    twitter: json['twitter'] as String? ?? '',
+    website: json['website'] as String? ?? '',
+    image: json['image'] as String? ?? '',
+    isFollowing: json['isFollowing'] as bool? ?? false,
+    followers: json['followers'] as int? ?? 0,
+    following: json['following'] as int? ?? 0,
+    email: json['email'] as String? ?? '',
+  );
 }
