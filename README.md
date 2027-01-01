@@ -9,10 +9,7 @@ follow each other. It talks to a small Express and MongoDB API in the same repos
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-47A248?logo=mongodb&logoColor=white)
 
-[Video of the first version](https://www.youtube.com/watch?v=BTSUd7XPxyw) ·
-[Google Play listing](https://play.google.com/store/apps/details?id=com.harshitrathi.developerz)
-
-The video and the Play Store listing show the first version, which is older than the code here.
+[Video of the first version](https://www.youtube.com/watch?v=BTSUd7XPxyw), which is older than the code here.
 
 ## Features
 
